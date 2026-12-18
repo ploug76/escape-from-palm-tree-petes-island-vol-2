@@ -1,6 +1,6 @@
 /* auto-update: HTML/JS/CSS/JSON always revalidated with the server (no stale copies); cache is the offline fallback */
 const __NC=r=>{try{const u=new URL(r.url);return u.origin==location.origin&&(r.mode=='navigate'||/(\/|\.html?|\.m?js|\.css|\.json)$/.test(u.pathname))?{cache:'no-cache'}:{}}catch(e){return {}}};
-const CACHE='esc2-v5';
+const CACHE='esc2-v6';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./", "index.html", "kit.js?v=1", "art.js?v=1", "game.js?v=4", "manifest.json", "icon-192.png", "icon-512.png", "fonts/lilita.woff2", "fonts/ptp-anton.woff", "logo589.webp", "art/title-wide.jpg", "art/title-tall.jpg", "cover.png"])).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
